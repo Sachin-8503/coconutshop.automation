@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: naariyal-coconut-shop
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SHOPKEEPER_PASSWORD
+        sync: false

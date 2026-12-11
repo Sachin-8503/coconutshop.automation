@@ -304,6 +304,10 @@ async function handleApi(request, response, url) {
     return sendJson(response, 200, order);
   }
 
+  if (url.pathname === "/api/health" && request.method === "GET") {
+    return sendJson(response, 200, { status: "ok" });
+  }
+
   return sendJson(response, 404, { error: "API route not found." });
 }
 
