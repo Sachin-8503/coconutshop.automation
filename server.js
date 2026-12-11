@@ -121,10 +121,20 @@ function setStaffSession(response) {
 }
 
 function passwordInputMatches(input) {
-  const supplied = Buffer.from(typeof input === "string" ? input : "");
+  const supplied = typeof input === "string" ? input : "";
+  if (!supplied) return false;
+
+  if (process.env.SHOPKEEPER_PASSWORD) {
+    const suppliedBuffer = Buffer.from(supplied);
+    const environmentBuffer = Buffer.from(process.env.SHOPKEEPER_PASSWORD);
+    return suppliedBuffer.length === environmentBuffer.length
+      && timingSafeEqual(suppliedBuffer, environmentBuffer);
+  }
+
+  const suppliedBytes = Buffer.from(supplied);
   const expected = Buffer.from(passwordRecord.hash, "hex");
-  if (!supplied.length) return false;
-  const actual = scryptSync(supplied, passwordRecord.salt, 64);
+  if (!suppliedBytes.length) return false;
+  const actual = scryptSync(suppliedBytes, passwordRecord.salt, 64);
   return actual.length === expected.length && timingSafeEqual(actual, expected);
 }
 
